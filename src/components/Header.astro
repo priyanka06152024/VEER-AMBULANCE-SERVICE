@@ -1,0 +1,13 @@
+---
+import { phoneDisplay, phone } from '../data/site.js';
+const nav = [{label:'Home',href:'/'},{label:'About Us',href:'/about'},{label:'Services',href:'/services'},{label:'Contact',href:'/contact'}];
+const path = Astro.url.pathname;
+---
+<div class="announcement"><div class="announcement-track"><span>🚑 24×7 Emergency Ambulance Assistance</span><i>✦</i><span>ICU & Ventilator Ambulance</span><i>✦</i><span>BLS & ALS Ambulance</span><i>✦</i><span>Patient & Hospital Transfer</span><i>✦</i><span>Call Now: {phoneDisplay}</span><i>✦</i><span>🚑 24×7 Emergency Ambulance Assistance</span><i>✦</i><span>ICU & Ventilator Ambulance</span><i>✦</i><span>BLS & ALS Ambulance</span><i>✦</i><span>Patient & Hospital Transfer</span><i>✦</i><span>Call Now: {phoneDisplay}</span></div></div>
+<header class="site-header"><a class="brand" href="/" aria-label="Aryan Ambulance Service home"><img src="/images/aryan-logo.webp" alt="Aryan Ambulance Service logo" /></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button><nav class="main-nav" aria-label="Main navigation">{nav.map(item => <a class:list={[{active: path === item.href || (item.href !== '/' && path === item.href)}]} href={item.href}>{item.label}</a>)}</nav><a class="header-call" href={`tel:${phone}`}><span>☎</span> {phoneDisplay}</a></header>
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const navEl = document.querySelector('.main-nav');
+  toggle?.addEventListener('click', () => { const open = navEl.classList.toggle('open'); toggle.setAttribute('aria-expanded', String(open)); });
+  navEl?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navEl.classList.remove('open'); toggle?.setAttribute('aria-expanded','false'); }));
+</script>

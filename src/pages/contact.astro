@@ -3,7 +3,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { phone, phoneDisplay, email, emailAlt, address } from '../data/site.js';
 
-const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance+Service+Gurugram';
+const mapQuery = 'Aryan Ambulance Service, Plot No. 356/1, Near Kalyani Hospital, Sector 14, Gurugram, Haryana, India';
+
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+
+const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery)}`;
 ---
 
 <BaseLayout
@@ -13,26 +17,41 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
 
 <section class="page-hero">
   <div class="page-hero-bg"></div>
+
   <div class="wrap page-hero-content">
     <span class="eyebrow light">WE'RE HERE TO HELP</span>
+
     <h1>Get in<br /><em>touch with us.</em></h1>
-    <p>Reach out for ambulance service information and patient transportation assistance.</p>
+
+    <p>
+      Reach out for ambulance service information and patient transportation assistance.
+    </p>
+
     <div class="breadcrumbs">
-      <a href="/">Home</a><span>/</span> Contact
+      <a href="/">Home</a>
+      <span>/</span>
+      Contact
     </div>
   </div>
 </section>
 
+<!-- CONTACT INFORMATION AND FORM -->
 <section class="section-pad wrap contact-page">
 
   <!-- CONTACT INFORMATION -->
   <div class="contact-info-card">
+
     <span class="eyebrow">CONTACT DETAILS</span>
+
     <h2>Aryan Ambulance Service</h2>
-    <p>For service enquiries and assistance, connect with our team using the details below.</p>
+
+    <p>
+      For service enquiries and assistance, connect with our team using the details below.
+    </p>
 
     <a class="contact-detail" href={`tel:${phone}`}>
       <span>☎</span>
+
       <div>
         <small>Call us</small>
         <strong>{phoneDisplay}</strong>
@@ -41,6 +60,7 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
 
     <a class="contact-detail" href={`mailto:${email}`}>
       <span>✉</span>
+
       <div>
         <small>Email</small>
         <strong>{email}</strong>
@@ -49,6 +69,7 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
 
     <a class="contact-detail" href={`mailto:${emailAlt}`}>
       <span>✉</span>
+
       <div>
         <small>Alternate email</small>
         <strong>{emailAlt}</strong>
@@ -57,6 +78,7 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
 
     <div class="contact-detail">
       <span>⌖</span>
+
       <div>
         <small>Visit us</small>
         <strong>{address}</strong>
@@ -66,19 +88,27 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
     <a class="btn btn-red contact-main-call" href={`tel:${phone}`}>
       ☎ &nbsp; Call Now
     </a>
+
   </div>
 
   <!-- CONTACT FORM -->
   <div class="contact-form-card">
+
     <span class="eyebrow">SEND US A MESSAGE</span>
+
     <h2>How can we help you?</h2>
-    <p>Fill out the form below and our team will get in touch with you.</p>
+
+    <p>
+      Fill out the form below and our team will get in touch with you.
+    </p>
 
     <form class="contact-form" id="contactForm">
 
       <div class="form-row">
+
         <div class="form-group">
           <label for="name">Your Name *</label>
+
           <input
             type="text"
             id="name"
@@ -91,6 +121,7 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
 
         <div class="form-group">
           <label for="phone">Phone Number *</label>
+
           <input
             type="tel"
             id="phone"
@@ -101,10 +132,12 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
             required
           />
         </div>
+
       </div>
 
       <div class="form-group">
         <label for="formEmail">Email Address *</label>
+
         <input
           type="email"
           id="formEmail"
@@ -117,6 +150,7 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
 
       <div class="form-group">
         <label for="subject">Subject *</label>
+
         <select id="subject" name="subject" required>
           <option value="">Select an enquiry type</option>
           <option value="Ambulance Service">Ambulance Service</option>
@@ -129,6 +163,7 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
 
       <div class="form-group">
         <label for="message">Your Message *</label>
+
         <textarea
           id="message"
           name="message"
@@ -146,71 +181,88 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
         For emergency ambulance assistance, please call us directly.
       </p>
 
-      <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      <p
+        id="formStatus"
+        class="form-status"
+        role="status"
+        aria-live="polite"
+      ></p>
 
     </form>
+
   </div>
 
 </section>
 
 <!-- GOOGLE MAP -->
 <section class="contact-map-section">
+
   <div class="wrap">
 
     <div class="map-heading">
+
       <div>
         <span class="eyebrow">FIND OUR LOCATION</span>
+
         <h2>Located in Gurugram</h2>
+
         <p>{address}</p>
       </div>
 
       <a
-        href={mapLink}
+        href={directionsLink}
         target="_blank"
         rel="noopener noreferrer"
         class="map-directions"
       >
         Get Directions ↗
       </a>
+
     </div>
 
     <div class="map-click-area">
 
       <iframe
-        src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d28062.918814369063!2d77.0104777881442!3d28.45349014879865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sAryan%20Ambulance%20Service%20Gurugram!5e0!3m2!1sen!2sin!4v1796715728888!5m2!1sen!2sin"
-        width="600"
-        height="450"
+        src="https://www.google.com/maps?q=Aryan%20Ambulance%20Service%2C%20Plot%20No.%20356%2F1%2C%20Near%20Kalyani%20Hospital%2C%20Sector%2014%2C%20Gurugram%2C%20Haryana&output=embed"
         loading="lazy"
-        allowfullscreen
         referrerpolicy="strict-origin-when-cross-origin"
-        title="Aryan Ambulance Service Google Map"
+        title="Aryan Ambulance Service Location on Google Maps"
+        allowfullscreen
       ></iframe>
 
+      <!-- FULL MAP CLICKABLE -->
       <a
         href={mapLink}
         target="_blank"
         rel="noopener noreferrer"
         class="map-open-overlay"
-        aria-label="Open Aryan Ambulance Service in Google Maps"
+        aria-label="Open Aryan Ambulance Service location in Google Maps"
       >
         <span>⌖</span>
+
         <strong>Open in Google Maps</strong>
-        <small>Click anywhere to view directions</small>
+
+        <small>Click anywhere on the map to open Google Maps</small>
       </a>
 
     </div>
 
   </div>
+
 </section>
 
 <!-- EMERGENCY NOTE -->
 <section class="contact-note">
+
   <div class="wrap">
     <strong>For emergencies:</strong>
+
     Please call directly. Email is best suited for general enquiries and non-urgent communication.
   </div>
+
 </section>
 
+<!-- CONTACT FORM SCRIPT -->
 <script>
   const form = document.querySelector('#contactForm');
 
@@ -246,6 +298,8 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
 </script>
 
 <style>
+  /* CONTACT PAGE LAYOUT */
+
   .contact-page {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
@@ -274,6 +328,8 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
     line-height: 1.8;
     margin-bottom: 28px;
   }
+
+  /* CONTACT DETAILS */
 
   .contact-detail {
     display: flex;
@@ -314,6 +370,8 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
     margin-top: 28px;
     display: inline-flex;
   }
+
+  /* CONTACT FORM */
 
   .contact-form {
     display: flex;
@@ -423,16 +481,19 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
     color: #182b40;
   }
 
+  /* CLICKABLE MAP */
+
   .map-click-area {
-    display: block;
     position: relative;
     height: 430px;
     overflow: hidden;
     border-radius: 8px;
     border: 1px solid #ddd;
+    background: #eee;
   }
 
   .map-click-area iframe {
+    display: block;
     width: 100%;
     height: 100%;
     border: 0;
@@ -442,6 +503,7 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
   .map-open-overlay {
     position: absolute;
     inset: 0;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -492,6 +554,7 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
   /* RESPONSIVE */
 
   @media (max-width: 768px) {
+
     .contact-page {
       grid-template-columns: 1fr;
       gap: 22px;
@@ -518,6 +581,7 @@ const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance
     .map-click-area {
       height: 320px;
     }
+
   }
 </style>
 

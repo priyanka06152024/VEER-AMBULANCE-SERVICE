@@ -2,6 +2,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { services, reasons, phone, phoneDisplay, email, address } from '../data/site.js';
+
+const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance+Service+Gurugram';
 ---
 
 <BaseLayout
@@ -365,132 +367,33 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
 
     <div class="testimonials-grid">
 
-      <!-- TESTIMONIAL 01 -->
-      <article class="testimonial-card">
+      {['C', 'R', 'A', 'S'].map((initial) => (
+        <article class="testimonial-card">
 
-        <div class="testimonial-top">
-          <div class="testimonial-stars" aria-label="5 out of 5 stars">
-            ★★★★★
-          </div>
-          <span class="testimonial-quote">“</span>
-        </div>
-
-        <p class="testimonial-text">
-          Add a verified customer review about their experience
-          with Aryan Ambulance Service and the support received
-          during patient transportation.
-        </p>
-
-        <div class="testimonial-divider"></div>
-
-        <div class="testimonial-author">
-          <div class="author-avatar">C</div>
-
-          <div>
-            <h3>Customer Name</h3>
-            <span>Gurugram, Haryana</span>
+          <div class="testimonial-top">
+            <span class="testimonial-quote">“</span>
           </div>
 
-          <span class="verified-icon">♡</span>
-        </div>
+          <p class="testimonial-text">
+            Genuine customer feedback will be shared here after
+            receiving permission from the customer.
+          </p>
 
-      </article>
+          <div class="testimonial-divider"></div>
 
+          <div class="testimonial-author">
+            <div class="author-avatar">{initial}</div>
 
-      <!-- TESTIMONIAL 02 -->
-      <article class="testimonial-card featured">
+            <div>
+              <h3>Customer Feedback</h3>
+              <span>Verified review pending</span>
+            </div>
 
-        <div class="testimonial-top">
-          <div class="testimonial-stars" aria-label="5 out of 5 stars">
-            ★★★★★
-          </div>
-          <span class="testimonial-quote">“</span>
-        </div>
-
-        <p class="testimonial-text">
-          Add genuine feedback from a family member who used
-          your ambulance service for a hospital transfer or
-          another patient transportation requirement.
-        </p>
-
-        <div class="testimonial-divider"></div>
-
-        <div class="testimonial-author">
-          <div class="author-avatar">R</div>
-
-          <div>
-            <h3>Customer Name</h3>
-            <span>Gurugram, Haryana</span>
+            <span class="verified-icon">♡</span>
           </div>
 
-          <span class="verified-icon">♡</span>
-        </div>
-
-      </article>
-
-
-      <!-- TESTIMONIAL 03 -->
-      <article class="testimonial-card">
-
-        <div class="testimonial-top">
-          <div class="testimonial-stars" aria-label="5 out of 5 stars">
-            ★★★★★
-          </div>
-          <span class="testimonial-quote">“</span>
-        </div>
-
-        <p class="testimonial-text">
-          Add actual customer feedback describing the communication,
-          assistance and overall service experience provided
-          by the Aryan Ambulance Service team.
-        </p>
-
-        <div class="testimonial-divider"></div>
-
-        <div class="testimonial-author">
-          <div class="author-avatar">A</div>
-
-          <div>
-            <h3>Customer Name</h3>
-            <span>Gurugram, Haryana</span>
-          </div>
-
-          <span class="verified-icon">♡</span>
-        </div>
-
-      </article>
-
-
-      <!-- TESTIMONIAL 04 -->
-      <article class="testimonial-card">
-
-        <div class="testimonial-top">
-          <div class="testimonial-stars" aria-label="5 out of 5 stars">
-            ★★★★★
-          </div>
-          <span class="testimonial-quote">“</span>
-        </div>
-
-        <p class="testimonial-text">
-          Add a genuine review from someone who has experienced
-          your patient transportation service and is happy
-          to share their feedback.
-        </p>
-
-        <div class="testimonial-divider"></div>
-
-        <div class="testimonial-author">
-          <div class="author-avatar">S</div>
-
-          <div>
-            <h3>Customer Name</h3>
-            <span>Gurugram, Haryana</span>
-          </div>
-
-          <span class="verified-icon">♡</span>
-        </div>
-
-      </article>
+        </article>
+      ))}
 
     </div>
 
@@ -512,7 +415,6 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
   </div>
 
 </section>
-
 
 
 <!-- FAQ SECTION -->
@@ -767,26 +669,29 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
 
     </div>
 
+    <!-- GOOGLE MAP -->
     <div class="map-card">
 
-     <iframe
-  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d38336.927213065566!2d77.00048700608048!3d28.448383190322847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d19570b771265%3A0xf3a516f7e446c556!2sAryan%20Ambulance%20Service!5e0!3m2!1sen!2sin!4v1796715045451!5m2!1sen!2sin"
-  width="600"
-  height="450"
-  style="border:0;"
-  allowfullscreen
-  loading="lazy"
-  referrerpolicy="strict-origin-when-cross-origin"
-  tabindex="-1"
-  aria-hidden="true"
-></iframe>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d38336.927213065566!2d77.00048700608048!3d28.448383190322847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d19570b771265%3A0xf3a516f7e446c556!2sAryan%20Ambulance%20Service!5e0!3m2!1sen!2sin!4v1796715045451!5m2!1sen!2sin"
+        width="600"
+        height="450"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+        title="Aryan Ambulance Service Location"
+      ></iframe>
 
       <a
-        href="https://www.google.com/maps/search/?api=1&query=Plot+No.+356%2F1+Nearby+Kalyani+Hospital+Sector+14+Gurugram+Haryana"
+        href={mapLink}
         target="_blank"
         rel="noopener noreferrer"
+        class="map-open-link"
+        aria-label="Open Aryan Ambulance Service in Google Maps"
       >
-        Open in Google Maps ↗
+        <span>⌖</span>
+        <strong>Open in Google Maps</strong>
+        <small>View location and directions ↗</small>
       </a>
 
     </div>
@@ -796,7 +701,7 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
 </section>
 
 
-<!-- IMAGE + TEXT SLIDER SCRIPT -->
+<!-- HERO SLIDER SCRIPT -->
 <script>
   const slides = [
     {
@@ -828,7 +733,7 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
     ...document.querySelectorAll('.hero-dots .dot')
   ];
 
-  // Preload all images
+  // Preload images
   slides.forEach((slide) => {
     const img = new Image();
     img.src = slide.image;
@@ -855,21 +760,21 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
     });
   }
 
-  // Previous slide
+  // Previous
   document.querySelector('.slider-arrow.prev')
     ?.addEventListener('click', () => {
       showSlide(current - 1);
       restartSlider();
     });
 
-  // Next slide
+  // Next
   document.querySelector('.slider-arrow.next')
     ?.addEventListener('click', () => {
       showSlide(current + 1);
       restartSlider();
     });
 
-  // Dot navigation
+  // Dots
   dots.forEach((dot, index) => {
     dot.addEventListener('click', () => {
       showSlide(index);
@@ -1281,6 +1186,228 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
   }
 
 
+  /* TESTIMONIALS */
+
+  .testimonials-section {
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonials-section .section-heading {
+    max-width: 680px;
+    margin: 0 auto 55px;
+  }
+
+  .testimonials-section .section-heading h2 {
+    font-size: clamp(34px, 4vw, 49px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    color: #071b37;
+    margin: 18px 0;
+  }
+
+  .testimonials-section .section-heading > p {
+    color: #718096;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .testimonial-card {
+    position: relative;
+    padding: 34px;
+    background: #f7f9fc;
+    border: 1px solid #e9edf3;
+    border-radius: 14px;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-7px);
+    border-color: #ed2738;
+    box-shadow: 0 18px 45px rgba(7, 27, 55, .09);
+  }
+
+  .testimonial-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 23px;
+  }
+
+  .testimonial-quote {
+    font-family: Georgia, serif;
+    font-size: 72px;
+    line-height: .7;
+    color: #ed2738;
+    opacity: .85;
+  }
+
+  .testimonial-text {
+    color: #58677c;
+    font-size: 15px;
+    line-height: 1.9;
+    min-height: 115px;
+    margin: 0;
+  }
+
+  .testimonial-divider {
+    height: 1px;
+    background: #e2e7ee;
+    margin: 27px 0 23px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .author-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #fff0f1;
+    color: #ed2738;
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .testimonial-author h3 {
+    color: #071b37;
+    font-size: 15px;
+    font-weight: 750;
+    margin: 0 0 5px;
+  }
+
+  .testimonial-author span:not(.verified-icon) {
+    color: #8290a2;
+    font-size: 12px;
+  }
+
+  .verified-icon {
+    margin-left: auto;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff0f1;
+    color: #ed2738;
+    font-size: 20px;
+  }
+
+  .testimonials-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 30px;
+    margin-top: 45px;
+    background: #f5f7fa;
+    border-radius: 12px;
+  }
+
+  .testimonial-bottom-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #fff0f1;
+    color: #ed2738;
+    border-radius: 10px;
+    font-size: 21px;
+  }
+
+  .testimonials-bottom p {
+    color: #536176;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 490px;
+  }
+
+  .testimonials-bottom .text-link {
+    white-space: nowrap;
+  }
+
+
+  /* CONTACT MAP */
+
+  .map-card {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #e5eaf0;
+    background: #f5f7fa;
+  }
+
+  .map-card iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+  }
+
+  .map-open-link {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #071b37;
+    background: transparent;
+    transition: background .3s ease;
+    cursor: pointer;
+  }
+
+  .map-open-link span {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    background: #ed2738;
+    color: #fff;
+    font-size: 26px;
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(237, 39, 56, .25);
+  }
+
+  .map-open-link strong,
+  .map-open-link small {
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 5px;
+  }
+
+  .map-open-link strong {
+    font-size: 15px;
+  }
+
+  .map-open-link small {
+    font-size: 12px;
+    color: #718096;
+  }
+
+  .map-open-link:hover {
+    background: rgba(7, 27, 55, .12);
+  }
+
+
   /* RESPONSIVE */
 
   @media (max-width: 900px) {
@@ -1352,6 +1479,34 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
       font-size: 11px;
     }
 
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .testimonial-card {
+      padding: 27px;
+    }
+
+    .testimonial-text {
+      min-height: auto;
+    }
+
+    .testimonials-section .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .testimonials-bottom {
+      text-align: center;
+      flex-direction: column;
+      padding: 25px 20px;
+      gap: 13px;
+    }
+
+    .map-card {
+      height: 320px;
+    }
+
   }
 
   @media (max-width: 600px) {
@@ -1394,6 +1549,27 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
 
   }
 
+  @media (max-width: 480px) {
+
+    .testimonial-card {
+      padding: 23px;
+    }
+
+    .testimonial-quote {
+      font-size: 58px;
+    }
+
+    .testimonial-text {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .testimonial-author h3 {
+      font-size: 14px;
+    }
+
+  }
+
   @media (prefers-reduced-motion: reduce) {
 
     .hero-bg.image-changing {
@@ -1401,7 +1577,8 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
     }
 
     .faq-item,
-    .faq-item summary i {
+    .faq-item summary i,
+    .testimonial-card {
       transition: none;
     }
 
@@ -1410,262 +1587,6 @@ import { services, reasons, phone, phoneDisplay, email, address } from '../data/
     }
 
   }
-
-
-
-/* =========================================
-   TESTIMONIALS SECTION
-========================================= */
-
-.testimonials-section {
-  background: #ffffff;
-  position: relative;
-  overflow: hidden;
-}
-
-.testimonials-section .section-heading {
-  max-width: 680px;
-  margin: 0 auto 55px;
-}
-
-.testimonials-section .section-heading h2 {
-  font-size: clamp(34px, 4vw, 49px);
-  line-height: 1.2;
-  letter-spacing: -1.5px;
-  color: #071b37;
-  margin: 18px 0;
-}
-
-.testimonials-section .section-heading > p {
-  color: #718096;
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.testimonial-card {
-  position: relative;
-  padding: 34px;
-  background: #f7f9fc;
-  border: 1px solid #e9edf3;
-  border-radius: 14px;
-  transition: transform .35s ease,
-              box-shadow .35s ease,
-              border-color .35s ease;
-}
-
-.testimonial-card:hover {
-  transform: translateY(-7px);
-  border-color: #ed2738;
-  box-shadow: 0 18px 45px rgba(7, 27, 55, .09);
-}
-
-.testimonial-card.featured {
-  background: #071b37;
-  border-color: #071b37;
-}
-
-.testimonial-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 23px;
-}
-
-.testimonial-stars {
-  color: #f5ad35;
-  font-size: 17px;
-  letter-spacing: 4px;
-}
-
-.testimonial-quote {
-  font-family: Georgia, serif;
-  font-size: 72px;
-  line-height: .7;
-  color: #ed2738;
-  opacity: .85;
-}
-
-.testimonial-text {
-  color: #58677c;
-  font-size: 15px;
-  line-height: 1.9;
-  min-height: 115px;
-  margin: 0;
-}
-
-.testimonial-card.featured .testimonial-text {
-  color: #dce5f1;
-}
-
-.testimonial-divider {
-  height: 1px;
-  background: #e2e7ee;
-  margin: 27px 0 23px;
-}
-
-.testimonial-card.featured .testimonial-divider {
-  background: #ffffff25;
-}
-
-.testimonial-author {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.author-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  background: #fff0f1;
-  color: #ed2738;
-  font-size: 19px;
-  font-weight: 800;
-}
-
-.testimonial-card.featured .author-avatar {
-  background: #ffffff18;
-  color: #ffffff;
-}
-
-.testimonial-author h3 {
-  color: #071b37;
-  font-size: 15px;
-  font-weight: 750;
-  margin: 0 0 5px;
-}
-
-.testimonial-author span:not(.verified-icon) {
-  color: #8290a2;
-  font-size: 12px;
-}
-
-.testimonial-card.featured .testimonial-author h3 {
-  color: #ffffff;
-}
-
-.testimonial-card.featured .testimonial-author span:not(.verified-icon) {
-  color: #bdc9d9;
-}
-
-.verified-icon {
-  margin-left: auto;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff0f1;
-  color: #ed2738;
-  font-size: 20px;
-}
-
-.testimonial-card.featured .verified-icon {
-  background: #ffffff18;
-  color: #ff6875;
-}
-
-.testimonials-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  padding: 30px;
-  margin-top: 45px;
-  background: #f5f7fa;
-  border-radius: 12px;
-}
-
-.testimonial-bottom-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  background: #fff0f1;
-  color: #ed2738;
-  border-radius: 10px;
-  font-size: 21px;
-}
-
-.testimonials-bottom p {
-  color: #536176;
-  font-size: 14px;
-  line-height: 1.7;
-  margin: 0;
-  max-width: 490px;
-}
-
-.testimonials-bottom .text-link {
-  white-space: nowrap;
-}
-
-
-/* TESTIMONIAL RESPONSIVE */
-
-@media (max-width: 768px) {
-
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .testimonial-card {
-    padding: 27px;
-  }
-
-  .testimonial-text {
-    min-height: auto;
-  }
-
-  .testimonials-section .section-heading {
-    margin-bottom: 35px;
-  }
-
-  .testimonials-bottom {
-    text-align: center;
-    flex-direction: column;
-    padding: 25px 20px;
-    gap: 13px;
-  }
-
-}
-
-@media (max-width: 480px) {
-
-  .testimonial-card {
-    padding: 23px;
-  }
-
-  .testimonial-stars {
-    font-size: 15px;
-    letter-spacing: 3px;
-  }
-
-  .testimonial-quote {
-    font-size: 58px;
-  }
-
-  .testimonial-text {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .testimonial-author h3 {
-    font-size: 14px;
-  }
-
-}
-
 
 </style>
 

@@ -3,7 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { phone, phoneDisplay, email, emailAlt, address } from '../data/site.js';
 
-const mapLink = 'https://share.google/x8syW64K4r5CJy2G9';
+const mapLink = 'https://www.google.com/maps/search/?api=1&query=Aryan+Ambulance+Service+Gurugram';
 ---
 
 <BaseLayout
@@ -164,40 +164,46 @@ const mapLink = 'https://share.google/x8syW64K4r5CJy2G9';
         <p>{address}</p>
       </div>
 
-      <a href={mapLink} target="_blank" rel="noopener noreferrer" class="map-directions">
+      <a
+        href={mapLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="map-directions"
+      >
         Get Directions ↗
       </a>
     </div>
 
-    <a
-      href={mapLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="map-click-area"
-      aria-label="Open Aryan Ambulance Service location in Google Maps"
-    >
-     <iframe
-  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d38336.927213065566!2d77.00048700608048!3d28.448383190322847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d19570b771265%3A0xf3a516f7e446c556!2sAryan%20Ambulance%20Service!5e0!3m2!1sen!2sin!4v1796715045451!5m2!1sen!2sin"
-  width="600"
-  height="450"
-  style="border:0;"
-  allowfullscreen
-  loading="lazy"
-  referrerpolicy="strict-origin-when-cross-origin"
-  tabindex="-1"
-  aria-hidden="true"
-></iframe>
+    <div class="map-click-area">
 
-      <div class="map-open-overlay">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d28062.918814369063!2d77.0104777881442!3d28.45349014879865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sAryan%20Ambulance%20Service%20Gurugram!5e0!3m2!1sen!2sin!4v1796715728888!5m2!1sen!2sin"
+        width="600"
+        height="450"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+        title="Aryan Ambulance Service Google Map"
+      ></iframe>
+
+      <a
+        href={mapLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="map-open-overlay"
+        aria-label="Open Aryan Ambulance Service in Google Maps"
+      >
         <span>⌖</span>
         <strong>Open in Google Maps</strong>
         <small>Click anywhere to view directions</small>
-      </div>
-    </a>
+      </a>
+
+    </div>
 
   </div>
 </section>
 
+<!-- EMERGENCY NOTE -->
 <section class="contact-note">
   <div class="wrap">
     <strong>For emergencies:</strong>
@@ -380,6 +386,8 @@ const mapLink = 'https://share.google/x8syW64K4r5CJy2G9';
     margin: 0;
   }
 
+  /* GOOGLE MAP SECTION */
+
   .contact-map-section {
     padding: 65px 0 75px;
     background: #f7f5f1;
@@ -408,6 +416,11 @@ const mapLink = 'https://share.google/x8syW64K4r5CJy2G9';
     color: #d92e32;
     font-weight: 600;
     text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .map-directions:hover {
+    color: #182b40;
   }
 
   .map-click-area {
@@ -437,6 +450,8 @@ const mapLink = 'https://share.google/x8syW64K4r5CJy2G9';
     background: transparent;
     transition: background 0.25s;
     color: #182b40;
+    text-decoration: none;
+    cursor: pointer;
   }
 
   .map-open-overlay span {
@@ -461,6 +476,8 @@ const mapLink = 'https://share.google/x8syW64K4r5CJy2G9';
     background: rgba(24, 43, 64, 0.12);
   }
 
+  /* EMERGENCY NOTE */
+
   .contact-note {
     padding: 22px 0;
     background: #182b40;
@@ -471,6 +488,8 @@ const mapLink = 'https://share.google/x8syW64K4r5CJy2G9';
   .contact-note strong {
     color: #ffb2a9;
   }
+
+  /* RESPONSIVE */
 
   @media (max-width: 768px) {
     .contact-page {

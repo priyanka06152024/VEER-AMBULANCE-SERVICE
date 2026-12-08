@@ -1,9 +1,502 @@
+
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { phone, phoneDisplay, email, emailAlt, address } from '../data/site.js';
+
+const mapLink = 'https://share.google/x8syW64K4r5CJy2G9';
 ---
-<BaseLayout title="Contact Us | Aryan Ambulance Service Gurugram" description="Contact Aryan Ambulance Service in Sector 14, Gurugram. Call, email or find our location on the map.">
-<section class="page-hero"><div class="page-hero-bg"></div><div class="wrap page-hero-content"><span class="eyebrow light">WE'RE HERE TO HELP</span><h1>Get in<br/><em>touch with us.</em></h1><p>Reach out for ambulance service information and patient transportation assistance.</p><div class="breadcrumbs"><a href="/">Home</a><span>/</span> Contact</div></div></section>
-<section class="section-pad wrap contact-page"><div class="contact-info-card"><span class="eyebrow">CONTACT DETAILS</span><h2>Aryan Ambulance Service</h2><p>For service enquiries and assistance, connect with our team using the details below.</p><a class="contact-detail" href={`tel:${phone}`}><span>☎</span><div><small>Call us</small><strong>{phoneDisplay}</strong></div></a><a class="contact-detail" href={`mailto:${email}`}><span>✉</span><div><small>Email</small><strong>{email}</strong></div></a><a class="contact-detail" href={`mailto:${emailAlt}`}><span>✉</span><div><small>Alternate email</small><strong>{emailAlt}</strong></div></a><div class="contact-detail"><span>⌖</span><div><small>Visit us</small><strong>{address}</strong></div></div><a class="btn btn-red contact-main-call" href={`tel:${phone}`}>☎ &nbsp; Call Now</a></div><div class="contact-map-wrap"><div class="map-heading"><div><span class="eyebrow">FIND OUR LOCATION</span><h2>Located in Gurugram</h2></div><span class="map-pin">⌖</span></div><iframe title="Map showing Aryan Ambulance Service in Gurugram" src="https://www.google.com/maps?q=Plot%20No.%20356%2F1%20Nearby%20Kalyani%20Hospital%20Mehrauli-Gurgaon%20Road%20Sector%2014%20Gurugram%20Haryana&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Plot+No.+356%2F1+Nearby+Kalyani+Hospital+Mehrauli-Gurgaon+Road+Sector+14+Gurugram+Haryana" target="_blank" rel="noopener noreferrer">Get directions in Google Maps ↗</a></div></section>
-<section class="contact-note"><div class="wrap"><strong>For emergencies:</strong> Please call directly. Email is best suited for general enquiries and non-urgent communication.</div></section>
+
+<BaseLayout
+  title="Contact Us | Aryan Ambulance Service Gurugram"
+  description="Contact Aryan Ambulance Service in Sector 14, Gurugram. Call, email or find our location on the map."
+>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="wrap page-hero-content">
+    <span class="eyebrow light">WE'RE HERE TO HELP</span>
+    <h1>Get in<br /><em>touch with us.</em></h1>
+    <p>Reach out for ambulance service information and patient transportation assistance.</p>
+    <div class="breadcrumbs">
+      <a href="/">Home</a><span>/</span> Contact
+    </div>
+  </div>
+</section>
+
+<section class="section-pad wrap contact-page">
+
+  <!-- CONTACT INFORMATION -->
+  <div class="contact-info-card">
+    <span class="eyebrow">CONTACT DETAILS</span>
+    <h2>Aryan Ambulance Service</h2>
+    <p>For service enquiries and assistance, connect with our team using the details below.</p>
+
+    <a class="contact-detail" href={`tel:${phone}`}>
+      <span>☎</span>
+      <div>
+        <small>Call us</small>
+        <strong>{phoneDisplay}</strong>
+      </div>
+    </a>
+
+    <a class="contact-detail" href={`mailto:${email}`}>
+      <span>✉</span>
+      <div>
+        <small>Email</small>
+        <strong>{email}</strong>
+      </div>
+    </a>
+
+    <a class="contact-detail" href={`mailto:${emailAlt}`}>
+      <span>✉</span>
+      <div>
+        <small>Alternate email</small>
+        <strong>{emailAlt}</strong>
+      </div>
+    </a>
+
+    <div class="contact-detail">
+      <span>⌖</span>
+      <div>
+        <small>Visit us</small>
+        <strong>{address}</strong>
+      </div>
+    </div>
+
+    <a class="btn btn-red contact-main-call" href={`tel:${phone}`}>
+      ☎ &nbsp; Call Now
+    </a>
+  </div>
+
+  <!-- CONTACT FORM -->
+  <div class="contact-form-card">
+    <span class="eyebrow">SEND US A MESSAGE</span>
+    <h2>How can we help you?</h2>
+    <p>Fill out the form below and our team will get in touch with you.</p>
+
+    <form class="contact-form" id="contactForm">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name *</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter your phone number"
+            autocomplete="tel"
+            pattern="[0-9+\-\s]{10,15}"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="formEmail">Email Address *</label>
+        <input
+          type="email"
+          id="formEmail"
+          name="email"
+          placeholder="Enter your email address"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject *</label>
+        <select id="subject" name="subject" required>
+          <option value="">Select an enquiry type</option>
+          <option value="Ambulance Service">Ambulance Service</option>
+          <option value="ICU Ambulance">ICU Ambulance</option>
+          <option value="Patient Transportation">Patient Transportation</option>
+          <option value="General Enquiry">General Enquiry</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Your Message *</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          placeholder="Tell us how we can help you..."
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-red form-submit">
+        Send Message <span>↗</span>
+      </button>
+
+      <p class="form-disclaimer">
+        For emergency ambulance assistance, please call us directly.
+      </p>
+
+      <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+
+    </form>
+  </div>
+
+</section>
+
+<!-- GOOGLE MAP -->
+<section class="contact-map-section">
+  <div class="wrap">
+
+    <div class="map-heading">
+      <div>
+        <span class="eyebrow">FIND OUR LOCATION</span>
+        <h2>Located in Gurugram</h2>
+        <p>{address}</p>
+      </div>
+
+      <a href={mapLink} target="_blank" rel="noopener noreferrer" class="map-directions">
+        Get Directions ↗
+      </a>
+    </div>
+
+    <a
+      href={mapLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="map-click-area"
+      aria-label="Open Aryan Ambulance Service location in Google Maps"
+    >
+      <iframe
+        title="Aryan Ambulance Service location in Google Maps"
+        src="https://www.google.com/maps?q=Plot%20No.%20356%2F1%20Nearby%20Kalyani%20Hospital%20Mehrauli-Gurgaon%20Road%20Sector%2014%20Gurugram%20Haryana&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        tabindex="-1"
+        aria-hidden="true"
+      ></iframe>
+
+      <div class="map-open-overlay">
+        <span>⌖</span>
+        <strong>Open in Google Maps</strong>
+        <small>Click anywhere to view directions</small>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section class="contact-note">
+  <div class="wrap">
+    <strong>For emergencies:</strong>
+    Please call directly. Email is best suited for general enquiries and non-urgent communication.
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector('#contactForm');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const formData = new FormData(form);
+
+    const name = String(formData.get('name') || '');
+    const userPhone = String(formData.get('phone') || '');
+    const userEmail = String(formData.get('email') || '');
+    const subject = String(formData.get('subject') || '');
+    const message = String(formData.get('message') || '');
+
+    const body = [
+      `Name: ${name}`,
+      `Phone: ${userPhone}`,
+      `Email: ${userEmail}`,
+      `Subject: ${subject}`,
+      '',
+      'Message:',
+      message
+    ].join('\n');
+
+    const mailto = `mailto:${email}?subject=${encodeURIComponent(
+      `Website Enquiry: ${subject}`
+    )}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailto;
+  });
+</script>
+
+<style>
+  .contact-page {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 30px;
+    align-items: stretch;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 38px;
+    border: 1px solid #e9e5df;
+    background: #fff;
+    border-radius: 8px;
+  }
+
+  .contact-info-card h2,
+  .contact-form-card h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    margin: 12px 0;
+    color: #182b40;
+  }
+
+  .contact-info-card > p,
+  .contact-form-card > p {
+    color: #737373;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 19px 0;
+    border-bottom: 1px solid #eeeae5;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact-detail > span {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #fff0ee;
+    color: #d92e32;
+    border-radius: 50%;
+    font-size: 21px;
+  }
+
+  .contact-detail small {
+    display: block;
+    color: #888;
+    margin-bottom: 5px;
+  }
+
+  .contact-detail strong {
+    display: block;
+    color: #182b40;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-main-call {
+    margin-top: 28px;
+    display: inline-flex;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .form-group label {
+    color: #26374a;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dedede;
+    border-radius: 5px;
+    background: #fff;
+    color: #26374a;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: #d92e32;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 125px;
+  }
+
+  .form-submit {
+    border: none;
+    cursor: pointer;
+    align-self: flex-start;
+    display: inline-flex;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .form-disclaimer {
+    font-size: 12px;
+    color: #888;
+    margin: -5px 0 0;
+  }
+
+  .form-status {
+    font-size: 13px;
+    color: #d92e32;
+    margin: 0;
+  }
+
+  .contact-map-section {
+    padding: 65px 0 75px;
+    background: #f7f5f1;
+  }
+
+  .map-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+
+  .map-heading h2 {
+    color: #182b40;
+    font-size: 32px;
+    margin: 9px 0;
+  }
+
+  .map-heading p {
+    color: #777;
+    font-size: 14px;
+  }
+
+  .map-directions {
+    color: #d92e32;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .map-click-area {
+    display: block;
+    position: relative;
+    height: 430px;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+  }
+
+  .map-click-area iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+  }
+
+  .map-open-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 9px;
+    background: transparent;
+    transition: background 0.25s;
+    color: #182b40;
+  }
+
+  .map-open-overlay span {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #d92e32;
+    color: #fff;
+    font-size: 25px;
+  }
+
+  .map-open-overlay strong,
+  .map-open-overlay small {
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+  }
+
+  .map-click-area:hover .map-open-overlay {
+    background: rgba(24, 43, 64, 0.12);
+  }
+
+  .contact-note {
+    padding: 22px 0;
+    background: #182b40;
+    color: #fff;
+    line-height: 1.7;
+  }
+
+  .contact-note strong {
+    color: #ffb2a9;
+  }
+
+  @media (max-width: 768px) {
+    .contact-page {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .contact-info-card,
+    .contact-form-card {
+      padding: 25px 20px;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .map-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .map-heading h2 {
+      font-size: 26px;
+    }
+
+    .map-click-area {
+      height: 320px;
+    }
+  }
+</style>
+
 </BaseLayout>
